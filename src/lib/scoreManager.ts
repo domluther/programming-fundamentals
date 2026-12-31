@@ -20,11 +20,7 @@ export interface ModeStats {
 }
 
 export type Mode =
-	| "Data Types"
-	| "Constructs"
-	| "Operators"
-	| "Keywords"
-	| "Champion";
+	"Data Types" | "Constructs" | "Operators" | "Keywords" | "Champion";
 
 export interface ScoreData {
 	"Data Types": ModeStats;

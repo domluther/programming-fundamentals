@@ -1,6 +1,7 @@
 # Keywords Mode - Test Implementation
 
 ## Overview
+
 This is a test implementation of the Keywords mode for Programming Fundamentals. The Keywords mode is designed to help students practice identifying programming concepts like variables, operators, concatenation, and casting - mirroring the types of questions found in GCSE exams.
 
 ## What's Been Implemented
@@ -8,33 +9,37 @@ This is a test implementation of the Keywords mode for Programming Fundamentals.
 ### 1. Data Structures (`questionData.ts`)
 
 #### `KeywordMetadata` Interface
+
 Added optional metadata to code questions:
+
 ```typescript
 interface KeywordMetadata {
-  variables?: string[];                    // e.g., ["age", "name", "total"]
-  operators?: {
-    arithmetic?: string[];                 // e.g., ["+", "*", "MOD"]
-    comparison?: string[];                 // e.g., [">=", "==", "<"]
-    boolean?: string[];                    // e.g., ["AND", "OR", "NOT"]
-  };
-  concatenationLines?: number[];           // Line numbers with string concatenation
-  castingUsed?: {
-    type: string;                          // e.g., "int()", "str()", "float()"
-    line: number;
-  }[];
-  dataTypes?: {
-    integers?: string[];
-    floats?: string[];
-    strings?: string[];
-    booleans?: string[];
-  };
+	variables?: string[]; // e.g., ["age", "name", "total"]
+	operators?: {
+		arithmetic?: string[]; // e.g., ["+", "*", "MOD"]
+		comparison?: string[]; // e.g., [">=", "==", "<"]
+		boolean?: string[]; // e.g., ["AND", "OR", "NOT"]
+	};
+	concatenationLines?: number[]; // Line numbers with string concatenation
+	castingUsed?: {
+		type: string; // e.g., "int()", "str()", "float()"
+		line: number;
+	}[];
+	dataTypes?: {
+		integers?: string[];
+		floats?: string[];
+		strings?: string[];
+		booleans?: string[];
+	};
 }
 ```
 
 #### Test Questions
+
 Created `keywordTestQuestions` array with 15 questions from the original `constructQuestions`, each annotated with rich metadata.
 
 Example:
+
 ```typescript
 {
   code: `price = 25.50
@@ -62,12 +67,15 @@ print("Total: £" + str(total))`,
 ### 2. Quiz Configuration
 
 #### New Mode
+
 Added "Keywords" to `QUIZ_MODES`:
+
 - **Title**: Keywords
 - **Description**: "Identify variables, operators, and programming concepts"
 - **Emoji**: 🔍
 
 #### Score Manager Updates
+
 - Added Keywords to `Mode` type
 - Added Keywords stats tracking in `ScoreData`
 - Added detailed category tracking for Keywords questions
@@ -75,21 +83,25 @@ Added "Keywords" to `QUIZ_MODES`:
 ### 3. UI Components
 
 #### Keywords Route (`/keywords`)
+
 Created new route that displays the Keywords quiz using the existing QuizComponent infrastructure.
 
 #### QuizComponent Updates
+
 - Added Keywords case to question generation
 - Keywords mode uses checkbox interface (same as Constructs)
 - Currently shows: "Identify the programming constructs used" (placeholder)
 - Keyboard shortcuts (1, 2, 3) work for selecting constructs
 
 ### 4. Navigation
+
 - Added Keywords card to home page
 - Route mapping in index page includes `/keywords` path
 
 # Keywords Mode - Implementation Guide
 
 ## Overview
+
 Keywords mode helps students practice GCSE-style questions about identifying programming concepts like variables, operators, concatenation, and casting from code snippets.
 
 ## ✅ Current Implementation Status
@@ -140,6 +152,7 @@ When you select Keywords mode:
 ## Example Questions in Action
 
 ### Question Type 1: Identify Variable
+
 ```
 Code:
 price = 25.50
@@ -151,6 +164,7 @@ Valid Answers: price, tax, total
 ```
 
 ### Question Type 2: Find Concatenation
+
 ```
 Code:
 name = input("Enter your name: ")
@@ -162,6 +176,7 @@ Valid Answer: 2
 ```
 
 ### Question Type 3: Identify Casting
+
 ```
 Code:
 temperature = int(input("Temperature in Celsius: "))
@@ -173,6 +188,7 @@ Valid Answers: int(), str()
 ```
 
 ### Question Type 4: Identify Operator
+
 ```
 Code:
 age = int(input("Enter your age: "))
@@ -189,57 +205,66 @@ Valid Answer: >=
 To fully implement Keywords mode, you would need to:
 
 ### 1. Create Keyword-Specific Questions
+
 Instead of reusing construct questions, generate questions dynamically from metadata:
 
 ```typescript
 // Example: Generate "identify variables" question
 function generateVariableQuestion(questionWithMetadata: ConstructQuestion) {
-  return {
-    code: questionWithMetadata.code,
-    prompt: "Identify two variables used in the program. [2]",
-    answer: questionWithMetadata.metadata?.variables || [],
-    marks: 2,
-  };
+	return {
+		code: questionWithMetadata.code,
+		prompt: "Identify two variables used in the program. [2]",
+		answer: questionWithMetadata.metadata?.variables || [],
+		marks: 2,
+	};
 }
 ```
 
 ### 2. New UI for Keywords Questions
+
 Create different input types for different question types:
+
 - **Variables**: Text input or multiple checkboxes
 - **Find line number**: Number input
 - **Casting identification**: Dropdown or text input
 - **Operator classification**: Table with checkboxes (arithmetic vs comparison)
 
 ### 3. Answer Checking Logic
+
 Update `checkAnswer()` to handle various Keywords question types:
+
 - Multiple acceptable answers for variables
 - Line number validation
 - Operator classification
 
 ### 4. Question Generator
+
 Create a function that randomly:
+
 1. Picks a question from `keywordTestQuestions`
 2. Picks a question type based on available metadata
 3. Generates appropriate prompt and answer validation
 
 Example:
+
 ```typescript
 function generateKeywordQuestion() {
-  const question = pickRandomQuestion();
-  const questionTypes = getAvailableTypes(question.metadata);
-  const type = pickRandom(questionTypes);
-  
-  switch(type) {
-    case "identify-variables":
-      return generateVariableQuestion(question);
-    case "find-concatenation":
-      return generateConcatenationQuestion(question);
-    // etc...
-  }
+	const question = pickRandomQuestion();
+	const questionTypes = getAvailableTypes(question.metadata);
+	const type = pickRandom(questionTypes);
+
+	switch (type) {
+		case "identify-variables":
+			return generateVariableQuestion(question);
+		case "find-concatenation":
+			return generateConcatenationQuestion(question);
+		// etc...
+	}
 }
 ```
 
 ### 5. Add Metadata to All Questions
+
 Once testing confirms the approach works, add metadata to all questions in `constructQuestions`.
 
 ## Example Exam-Style Questions
@@ -273,6 +298,7 @@ The metadata supports these question types:
 ## Testing
 
 To test the current implementation:
+
 1. Start the dev server: `pnpm run dev`
 2. Navigate to Keywords mode
 3. Verify questions display correctly
@@ -290,12 +316,14 @@ To test the current implementation:
 ## Architecture Decision
 
 ✅ **Chosen Approach**: Add metadata to existing questions
+
 - Single source of truth for code snippets
 - Can generate multiple question types from one code example
 - Easy to maintain and extend
 - Matches how real exams work (one code snippet, multiple questions)
 
 ❌ **Not Chosen**: Separate keyword questions
+
 - Would duplicate code snippets
 - More maintenance overhead
 - Less flexible for generating variations

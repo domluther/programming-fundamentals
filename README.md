@@ -1,4 +1,3 @@
-
 # Programming Fundamentals
 
 [![Netlify Status](https://api.netlify.com/api/v1/badges/YOUR-BADGE-ID/deploy-status)](https://app.netlify.com/sites/ocr-fundamentals/deploys)
@@ -22,7 +21,7 @@ An interactive learning platform for mastering core programming concepts includi
 ## 🎯 Features
 
 - **Data Types Practice** - Identify and work with integers, floats, strings, characters, and booleans
-- **Programming Constructs** - Master sequence, selection, and iteration patterns  
+- **Programming Constructs** - Master sequence, selection, and iteration patterns
 - **Operators Quiz** - Practice arithmetic, comparison, and logical operators
 - **Champion Mode** - Advanced mixed challenges for experienced learners
 - **Progress Tracking** - Built-in scoring system with streaks and accuracy metrics
@@ -64,25 +63,33 @@ Visit the live application: [Programming Fundamentals](https://ocr-fundamentals.
 ## 🎮 How to Use
 
 ### Data Types Mode
+
 Practice identifying data types in code:
+
 - Analyze values and determine if they're integers, floats, strings, or booleans
 - Get instant feedback with explanations
 - Build understanding of fundamental data representations
 
-### Programming Constructs Mode  
+### Programming Constructs Mode
+
 Master the three fundamental programming constructs:
+
 - **Sequence:** Understanding step-by-step execution
 - **Selection:** Working with if-else statements and conditions
 - **Iteration:** Recognizing loops and repetition patterns
 
 ### Operators Mode
+
 Practice different types of operators:
+
 - **Arithmetic:** Addition, subtraction, multiplication, division
-- **Comparison:** Equal to, greater than, less than operations  
+- **Comparison:** Equal to, greater than, less than operations
 - **Logical:** AND, OR, NOT operations
 
 ### Champion Mode
+
 Advanced mixed challenges combining all concepts:
+
 - Random questions from all categories
 - Higher difficulty level
 - Perfect for testing comprehensive understanding
@@ -91,8 +98,9 @@ Advanced mixed challenges combining all concepts:
 
 ### Prerequisites
 
-- **Node.js** 18+ (recommended: 20 or 22)
+- **Node.js** 22.22.2+, 24.15.0+, or 26+ (Node.js 23 and 25 are not supported)
 - **pnpm** (recommended) or npm/yarn
+
   ```bash
   npm install -g pnpm
   ```
@@ -116,6 +124,7 @@ The application will be available at `http://localhost:5173`
 ### Troubleshooting
 
 **Port already in use?**
+
 ```bash
 # Vite will automatically try the next available port
 # Or specify a custom port:
@@ -123,6 +132,7 @@ pnpm run dev -- --port 3000
 ```
 
 **Dependencies not installing?**
+
 ```bash
 # Clear pnpm cache and reinstall
 pnpm store prune
@@ -143,8 +153,7 @@ pnpm run build
 pnpm run preview
 
 # Run tests
-pnpm run test        # Watch mode
-pnpm run test:run    # Single run
+pnpm run test        # Single run
 pnpm run test:ui     # Interactive test UI
 
 # Code quality
@@ -190,12 +199,14 @@ This application helps students understand:
 - **Problem Solving:** Building logical thinking skills through interactive practice
 
 ### Perfect for:
+
 - 🎓 GCSE Computer Science students (OCR spec 2.2)
 - 📖 Self-learners exploring programming concepts
 - 👨‍🏫 Educators looking for interactive teaching tools
 - 💡 Anyone wanting to solidify their programming fundamentals
 
 ### Learning Approach
+
 - **Immediate Feedback:** Learn from mistakes with detailed explanations
 - **Progressive Difficulty:** Start simple, advance to mixed challenges
 - **Gamification:** Streaks and achievements keep motivation high
@@ -216,19 +227,23 @@ This application is built with accessibility in mind:
 ## 🧪 Testing
 
 The application includes comprehensive test coverage for:
+
 - Quiz question generation and validation
 - User interaction flows
 - Score tracking and persistence
 - Component rendering and state management
 
 Run tests with:
+
 ```bash
-pnpm run test        # Watch mode
-pnpm run test:run    # Single run
+pnpm run test        # Single run
 pnpm run test:ui     # Interactive UI
 ```
 
+For the interactive UI, open the authenticated URL printed by Vitest.
+
 ### Test Structure
+
 ```
 src/
   components/
@@ -244,15 +259,17 @@ src/
 ## 🏗️ Architecture
 
 ### Component Structure
+
 - **Route Components:** Individual quiz pages with shared navigation
 - **Quiz Components:** Interactive question and answer logic
-- **Shared Components:** Reusable UI elements and layouts  
+- **Shared Components:** Reusable UI elements and layouts
 - **Hooks & Utils:** Quiz state management, scoring, and question data
 - **Contexts:** Theme provider for dark/light mode
 
 ### Key Files
+
 - `src/routes/` - Application pages (datatypes, constructs, operators, champion)
-- `src/components/` - Reusable React components  
+- `src/components/` - Reusable React components
 - `src/lib/` - Business logic, configuration, and utility functions
   - `questionData.ts` - All quiz questions and answers
   - `scoreManager.ts` - Score tracking and persistence
@@ -261,13 +278,16 @@ src/
 - `src/contexts/` - React contexts for theme management
 
 ### Data Structure
+
 Questions are organized by category with:
+
 - Multiple question types (identification, code analysis, multiple choice)
 - Detailed explanations and hints
 - Difficulty progression within each mode
 - Comprehensive answer validation
 
 ### State Management
+
 - **LocalStorage** for persistent score data
 - **React Context** for theme state
 - **Component state** for quiz interactions
@@ -285,26 +305,32 @@ Questions are organized by category with:
 Contributions are welcome! Here's how you can help:
 
 ### Getting Started
+
 1. **Fork** the repository
 2. **Clone** your fork
+
    ```bash
    git clone https://github.com/YOUR-USERNAME/programming-fundamentals.git
    ```
 3. **Create a branch** for your feature
+
    ```bash
    git checkout -b feature/amazing-feature
    ```
 4. **Make your changes** and commit
+
    ```bash
    git commit -m 'Add some amazing feature'
    ```
 5. **Push** to your fork
+
    ```bash
    git push origin feature/amazing-feature
    ```
 6. **Open a Pull Request**
 
 ### Contribution Ideas
+
 - 🐛 Fix bugs or issues
 - ✨ Add new question types or modes
 - 📝 Improve documentation
@@ -315,6 +341,7 @@ Contributions are welcome! Here's how you can help:
 - 📊 Add more detailed statistics
 
 ### Development Guidelines
+
 - Follow existing code style (enforced by Biome)
 - Add TypeScript types for new code
 - Test your changes locally
@@ -322,6 +349,7 @@ Contributions are welcome! Here's how you can help:
 - Write clear commit messages
 
 ### Code Quality Standards
+
 ```bash
 # Before committing, run:
 pnpm run lint       # Check for issues
@@ -347,6 +375,7 @@ Found a bug or have a suggestion?
 This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
 
 ### MIT License Summary
+
 - ✅ Commercial use
 - ✅ Modification
 - ✅ Distribution
@@ -357,6 +386,7 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 ## 🔗 Related Projects
 
 Part of the **GCSE Computer Science Tools** suite:
+
 - [Data Units Converter](https://convertdataunits.netlify.app/) - Binary conversions and file sizes
 - [Network Addresses](https://ipormac.netlify.app/) - IP and MAC address practice
 - [Sorting Algorithms](https://ocrsortvisualiser.netlify.app/) - Visual algorithm learning
@@ -388,5 +418,3 @@ Part of the **GCSE Computer Science Tools** suite:
 **Questions or feedback?** Open an issue or reach out through GitHub.
 
 **Found this helpful?** ⭐ Star the repo to show your support!
-
-

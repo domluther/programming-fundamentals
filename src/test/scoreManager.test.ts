@@ -63,6 +63,20 @@ describe("ScoreManager", () => {
 						mixed: { correct: 0, attempts: 0 },
 					},
 				},
+				Keywords: {
+					attempts: 3,
+					correct: 2,
+					streak: 1,
+					recordStreak: 2,
+					detailed: {
+						"identify-variable": { correct: 2, attempts: 3 },
+						"find-concatenation": { correct: 0, attempts: 0 },
+						"find-casting": { correct: 0, attempts: 0 },
+						"identify-casting": { correct: 0, attempts: 0 },
+						"identify-arithmetic-operator": { correct: 0, attempts: 0 },
+						"identify-comparison-operator": { correct: 0, attempts: 0 },
+					},
+				},
 				Champion: {
 					attempts: 0,
 					correct: 0,
@@ -72,6 +86,7 @@ describe("ScoreManager", () => {
 						"Data Types": { correct: 0, attempts: 0 },
 						Constructs: { correct: 0, attempts: 0 },
 						Operators: { correct: 0, attempts: 0 },
+						Keywords: { correct: 0, attempts: 0 },
 					},
 				},
 			};
@@ -86,6 +101,8 @@ describe("ScoreManager", () => {
 			expect(stats["Data Types"].attempts).toBe(10);
 			expect(stats["Data Types"].correct).toBe(8);
 			expect(stats.Constructs.attempts).toBe(5);
+			expect(stats.Keywords.attempts).toBe(3);
+			expect(stats.Keywords.correct).toBe(2);
 		});
 	});
 
